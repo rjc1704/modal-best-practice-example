@@ -35,6 +35,9 @@ export default function Home() {
         <Link href="/profile" className="nav-link">
           프로필
         </Link>
+        <Link href="/nested" className="nav-link">
+          중첩 모달
+        </Link>
       </nav>
 
       <main className="main">

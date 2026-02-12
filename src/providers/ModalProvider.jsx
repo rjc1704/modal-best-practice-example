@@ -36,43 +36,93 @@ const ModalContext = createContext(null);
  * - 모달 상태 관리 코드를 한 곳에서 처리
  * - 어느 컴포넌트에서든 openModal() 호출만으로 모달 표시 가능
  * - 코드 중복 제거 및 유지보수성 향상
+ * - 중첩 모달(모달 위의 모달) 지원
  */
 export function ModalProvider({ children }) {
-  // 모달 열림/닫힘 상태
-  const [isOpen, setIsOpen] = useState(false);
+  /**
+   * 모달 스택 (Stack) 구조
+   *
+   * 배열로 여러 모달을 관리합니다.
+   * 각 모달은 { id, content } 형태의 객체입니다.
+   *
+   * 예: [
+   *   { id: 1234567890, content: <FirstModal /> },
+   *   { id: 1234567891, content: <SecondModal /> }
+   * ]
+   *
+   * 가장 나중에 추가된 모달이 배열의 마지막에 위치하며,
+   * 화면에서 가장 위에 표시됩니다.
+   */
+  const [modalStack, setModalStack] = useState([]);
 
-  // 모달에 표시할 컨텐츠 (React Element)
-  const [modalContent, setModalContent] = useState(null);
-
+  // 새로운 모달을 스택에 추가합니다.
   const openModal = (content) => {
-    setModalContent(content);
-    setIsOpen(true);
+    const newModal = {
+      id: Date.now(), // 유니크한 ID 생성 (타임스탬프 사용)
+      content,
+    };
+    setModalStack((prev) => [...prev, newModal]);
   };
 
+  /**
+   * 스택의 최상위 모달을 제거합니다.
+   *
+   * 모달을 닫을 때는 항상 가장 위에 있는(가장 나중에 열린) 모달만 닫힙니다.
+   * slice(0, -1)은 배열의 마지막 요소를 제외한 새 배열을 반환합니다.
+   */
   const closeModal = () => {
-    setIsOpen(false);
-    // 애니메이션 후 컨텐츠 제거 (선택사항)
-    setTimeout(() => setModalContent(null), 200);
+    setModalStack((prev) => prev.slice(0, -1));
+  };
+
+  /**
+   * 특정 ID의 모달과 그 위에 있는 모든 모달을 제거합니다.
+   *
+   * @param {number} modalId - 닫고자 하는 모달의 ID
+   *
+   * 예: 3개의 모달이 있고 중간 모달을 닫으면, 그 위의 모달들도 함께 닫힙니다.
+   */
+  const closeModalById = (modalId) => {
+    setModalStack((prev) => {
+      const index = prev.findIndex((modal) => modal.id === modalId);
+      if (index === -1) return prev;
+      return prev.slice(0, index);
+    });
+  };
+
+  /**
+   * 모든 모달을 한 번에 닫습니다.
+   */
+  const closeAllModals = () => {
+    setModalStack([]);
   };
 
   // Context에 전달할 값
   const contextValue = {
-    isOpen,
+    modalStack,
     openModal,
     closeModal,
+    closeModalById,
+    closeAllModals,
   };
 
   return (
     <ModalContext.Provider value={contextValue}>
-      {/* 
-        children과 같은 레벨에서 Modal 컴포넌트를 렌더링합니다.
-        이렇게 하면 모달이 앱의 최상위에서 렌더링되어
-        z-index 문제나 overflow:hidden 이슈를 피할 수 있습니다.
-      */}
       {children}
-      <Modal isOpen={isOpen} onClose={closeModal}>
-        {modalContent}
-      </Modal>
+      {/* 
+        모달 스택을 순회하며 각 모달을 렌더링합니다.
+        index를 사용하여 z-index를 동적으로 설정해 
+        나중에 열린 모달이 위에 표시되도록 합니다.
+      */}
+      {modalStack.map((modal, index) => (
+        <Modal
+          key={modal.id}
+          isOpen={true}
+          onClose={closeModal}
+          zIndex={index + 1}
+        >
+          {modal.content}
+        </Modal>
+      ))}
     </ModalContext.Provider>
   );
 }

@@ -1,6 +1,6 @@
 "use client";
 
-export default function Modal({ isOpen, onClose, children }) {
+export default function Modal({ isOpen, onClose, children, zIndex = 1000 }) {
   // 모달이 닫힌 상태면 아무것도 렌더링하지 않음
   if (!isOpen) return null;
 
@@ -12,7 +12,11 @@ export default function Modal({ isOpen, onClose, children }) {
   };
 
   return (
-    <div className="modal-backdrop" onClick={handleBackdropClick}>
+    <div 
+      className="modal-backdrop" 
+      onClick={handleBackdropClick}
+      style={{ zIndex }}
+    >
       <div className="modal-content">{children}</div>
     </div>
   );
