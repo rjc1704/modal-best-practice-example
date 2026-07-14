@@ -160,6 +160,23 @@ body {
   background: var(--danger-hover);
 }
 
+.button-row {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+/* ===== Section ===== */
+.section {
+  margin-bottom: 2.5rem;
+}
+
+.section-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
 /* ===== Products Grid ===== */
 .products-grid {
   display: grid;

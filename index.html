@@ -1,0 +1,571 @@
+<svg viewBox="0 0 1000 800" xmlns="http://www.w3.org/2000/svg">
+  <!-- 배경 -->
+  <rect width="1000" height="800" fill="#f8fafc" />
+
+  <!-- 제목 -->
+  <text
+    x="500"
+    y="40"
+    font-size="28"
+    font-weight="bold"
+    fill="#1e293b"
+    text-anchor="middle"
+  >
+    장바구니 → 구매 변환 플로우
+  </text>
+
+  <!-- ========== 1단계: 장바구니 (좌측) ========== -->
+  <g id="cart-section">
+    <!-- 섹션 제목 -->
+    <text
+      x="200"
+      y="100"
+      font-size="20"
+      font-weight="bold"
+      fill="#0f172a"
+      text-anchor="middle"
+    >
+      1. 장바구니 (cart)
+    </text>
+
+    <!-- 장바구니 테이블 -->
+    <rect
+      x="50"
+      y="120"
+      width="300"
+      height="280"
+      fill="#fff"
+      stroke="#cbd5e1"
+      stroke-width="2"
+      rx="8"
+    />
+
+    <!-- 테이블 헤더 -->
+    <rect x="50" y="120" width="300" height="40" fill="#3b82f6" rx="8 8 0 0" />
+    <text
+      x="200"
+      y="145"
+      font-size="14"
+      font-weight="bold"
+      fill="#fff"
+      text-anchor="middle"
+    >
+      cart 테이블
+    </text>
+
+    <!-- Row 1 -->
+    <rect
+      x="50"
+      y="160"
+      width="300"
+      height="60"
+      fill="#eff6ff"
+      stroke="#cbd5e1"
+      stroke-width="1"
+    />
+    <text x="70" y="185" font-size="13" fill="#1e293b" font-weight="bold">
+      id: 1
+    </text>
+    <text x="70" y="205" font-size="12" fill="#475569">노트북 × 2개</text>
+
+    <!-- Row 2 -->
+    <rect
+      x="50"
+      y="220"
+      width="300"
+      height="60"
+      fill="#f0f9ff"
+      stroke="#cbd5e1"
+      stroke-width="1"
+    />
+    <text x="70" y="245" font-size="13" fill="#1e293b" font-weight="bold">
+      id: 2
+    </text>
+    <text x="70" y="265" font-size="12" fill="#475569">마우스 × 1개</text>
+
+    <!-- Row 3 -->
+    <rect
+      x="50"
+      y="280"
+      width="300"
+      height="60"
+      fill="#eff6ff"
+      stroke="#cbd5e1"
+      stroke-width="1"
+    />
+    <text x="70" y="305" font-size="13" fill="#1e293b" font-weight="bold">
+      id: 3
+    </text>
+    <text x="70" y="325" font-size="12" fill="#475569">키보드 × 3개</text>
+
+    <!-- Row 4 -->
+    <rect
+      x="50"
+      y="340"
+      width="300"
+      height="60"
+      fill="#f0f9ff"
+      stroke="#cbd5e1"
+      stroke-width="1"
+    />
+    <text x="70" y="365" font-size="13" fill="#1e293b" font-weight="bold">
+      id: 4
+    </text>
+    <text x="70" y="385" font-size="12" fill="#475569">모니터 × 1개</text>
+
+    <!-- 총 4개 rows 표시 -->
+    <text
+      x="200"
+      y="425"
+      font-size="14"
+      font-weight="bold"
+      fill="#3b82f6"
+      text-anchor="middle"
+    >
+      총 4개 rows
+    </text>
+  </g>
+
+  <!-- ========== 화살표: 구매요청하기 버튼 ========== -->
+  <g id="conversion-arrow">
+    <!-- 버튼 -->
+    <rect
+      x="375"
+      y="235"
+      width="150"
+      height="50"
+      fill="#10b981"
+      rx="8"
+      stroke="#059669"
+      stroke-width="2"
+    />
+    <text
+      x="450"
+      y="255"
+      font-size="14"
+      font-weight="bold"
+      fill="#fff"
+      text-anchor="middle"
+    >
+      구매요청하기
+    </text>
+    <text x="450" y="273" font-size="11" fill="#d1fae5" text-anchor="middle">
+      버튼 클릭!
+    </text>
+
+    <!-- 화살표 -->
+    <defs>
+      <marker
+        id="arrowhead"
+        markerWidth="10"
+        markerHeight="10"
+        refX="9"
+        refY="3"
+        orient="auto"
+      >
+        <polygon points="0 0, 10 3, 0 6" fill="#059669" />
+      </marker>
+    </defs>
+
+    <line
+      x1="525"
+      y1="260"
+      x2="595"
+      y2="260"
+      stroke="#059669"
+      stroke-width="3"
+      marker-end="url(#arrowhead)"
+    />
+  </g>
+
+  <!-- ========== 2단계: 구매 (우측 상단) ========== -->
+  <g id="purchase-section">
+    <!-- 섹션 제목 -->
+    <text
+      x="750"
+      y="100"
+      font-size="20"
+      font-weight="bold"
+      fill="#0f172a"
+      text-anchor="middle"
+    >
+      2. 구매 (주문 헤더)
+    </text>
+
+    <!-- 구매 테이블 -->
+    <rect
+      x="600"
+      y="120"
+      width="300"
+      height="130"
+      fill="#fff"
+      stroke="#cbd5e1"
+      stroke-width="2"
+      rx="8"
+    />
+
+    <!-- 테이블 헤더 -->
+    <rect x="600" y="120" width="300" height="40" fill="#8b5cf6" rx="8 8 0 0" />
+    <text
+      x="750"
+      y="145"
+      font-size="14"
+      font-weight="bold"
+      fill="#fff"
+      text-anchor="middle"
+    >
+      purchases
+    </text>
+
+    <!-- 데이터 -->
+    <rect
+      x="600"
+      y="160"
+      width="300"
+      height="90"
+      fill="#faf5ff"
+      stroke="#cbd5e1"
+      stroke-width="1"
+    />
+    <text x="620" y="185" font-size="13" fill="#1e293b" font-weight="bold">
+      id: 1
+    </text>
+    <text x="620" y="205" font-size="12" fill="#475569">user_id: 100</text>
+    <text x="620" y="225" font-size="12" fill="#475569">
+      total_amount: 3,500,000원
+    </text>
+    <text x="620" y="245" font-size="12" fill="#475569">status: PENDING</text>
+
+    <!-- 1개 row 표시 -->
+    <text
+      x="750"
+      y="275"
+      font-size="14"
+      font-weight="bold"
+      fill="#8b5cf6"
+      text-anchor="middle"
+    >
+      1개 row (주문 헤더)
+    </text>
+  </g>
+
+  <!-- ========== 연결 화살표 (위에서 아래로) ========== -->
+  <line
+    x1="750"
+    y1="280"
+    x2="750"
+    y2="310"
+    stroke="#8b5cf6"
+    stroke-width="3"
+    marker-end="url(#arrowhead2)"
+  />
+  <defs>
+    <marker
+      id="arrowhead2"
+      markerWidth="10"
+      markerHeight="10"
+      refX="9"
+      refY="3"
+      orient="auto"
+    >
+      <polygon points="0 0, 10 3, 0 6" fill="#8b5cf6" />
+    </marker>
+  </defs>
+  <text x="770" y="300" font-size="12" fill="#8b5cf6" font-weight="bold">
+    1:N
+  </text>
+
+  <!-- ========== 3단계: 구매 상세 (우측 하단) ========== -->
+  <g id="purchase-items-section">
+    <!-- 섹션 제목 -->
+    <text
+      x="750"
+      y="330"
+      font-size="20"
+      font-weight="bold"
+      fill="#0f172a"
+      text-anchor="middle"
+    >
+      3. 구매 상세 (중간 테이블)
+    </text>
+
+    <!-- 구매 상세 테이블 -->
+    <rect
+      x="600"
+      y="350"
+      width="300"
+      height="280"
+      fill="#fff"
+      stroke="#cbd5e1"
+      stroke-width="2"
+      rx="8"
+    />
+
+    <!-- 테이블 헤더 -->
+    <rect x="600" y="350" width="300" height="40" fill="#f59e0b" rx="8 8 0 0" />
+    <text
+      x="750"
+      y="375"
+      font-size="14"
+      font-weight="bold"
+      fill="#fff"
+      text-anchor="middle"
+    >
+      purchase_items
+    </text>
+
+    <!-- Row 1 -->
+    <rect
+      x="600"
+      y="390"
+      width="300"
+      height="60"
+      fill="#fffbeb"
+      stroke="#cbd5e1"
+      stroke-width="1"
+    />
+    <text x="620" y="410" font-size="12" fill="#1e293b" font-weight="bold">
+      id: 1, purchase_id: 1
+    </text>
+    <text x="620" y="427" font-size="11" fill="#475569">
+      노트북 - 1,500,000원 × 2
+    </text>
+    <text x="620" y="442" font-size="11" fill="#f59e0b" font-weight="bold">
+      소계: 3,000,000원
+    </text>
+
+    <!-- Row 2 -->
+    <rect
+      x="600"
+      y="450"
+      width="300"
+      height="60"
+      fill="#fef3c7"
+      stroke="#cbd5e1"
+      stroke-width="1"
+    />
+    <text x="620" y="470" font-size="12" fill="#1e293b" font-weight="bold">
+      id: 2, purchase_id: 1
+    </text>
+    <text x="620" y="487" font-size="11" fill="#475569">
+      마우스 - 50,000원 × 1
+    </text>
+    <text x="620" y="502" font-size="11" fill="#f59e0b" font-weight="bold">
+      소계: 50,000원
+    </text>
+
+    <!-- Row 3 -->
+    <rect
+      x="600"
+      y="510"
+      width="300"
+      height="60"
+      fill="#fffbeb"
+      stroke="#cbd5e1"
+      stroke-width="1"
+    />
+    <text x="620" y="530" font-size="12" fill="#1e293b" font-weight="bold">
+      id: 3, purchase_id: 1
+    </text>
+    <text x="620" y="547" font-size="11" fill="#475569">
+      키보드 - 100,000원 × 3
+    </text>
+    <text x="620" y="562" font-size="11" fill="#f59e0b" font-weight="bold">
+      소계: 300,000원
+    </text>
+
+    <!-- Row 4 -->
+    <rect
+      x="600"
+      y="570"
+      width="300"
+      height="60"
+      fill="#fef3c7"
+      stroke="#cbd5e1"
+      stroke-width="1"
+    />
+    <text x="620" y="590" font-size="12" fill="#1e293b" font-weight="bold">
+      id: 4, purchase_id: 1
+    </text>
+    <text x="620" y="607" font-size="11" fill="#475569">
+      모니터 - 150,000원 × 1
+    </text>
+    <text x="620" y="622" font-size="11" fill="#f59e0b" font-weight="bold">
+      소계: 150,000원
+    </text>
+
+    <!-- 총 4개 rows 표시 -->
+    <text
+      x="750"
+      y="655"
+      font-size="14"
+      font-weight="bold"
+      fill="#f59e0b"
+      text-anchor="middle"
+    >
+      총 4개 rows (주문 상세)
+    </text>
+  </g>
+
+  <!-- ========== 4단계: 장바구니 삭제 (좌측 하단) ========== -->
+  <g id="cart-delete-section">
+    <!-- 섹션 제목 -->
+    <text
+      x="200"
+      y="480"
+      font-size="20"
+      font-weight="bold"
+      fill="#0f172a"
+      text-anchor="middle"
+    >
+      4. 장바구니 삭제
+    </text>
+
+    <!-- 삭제된 테이블 -->
+    <rect
+      x="50"
+      y="500"
+      width="300"
+      height="150"
+      fill="#fff"
+      stroke="#ef4444"
+      stroke-width="3"
+      stroke-dasharray="10,5"
+      rx="8"
+    />
+
+    <!-- X 표시 -->
+    <line
+      x1="80"
+      y1="530"
+      x2="320"
+      y2="630"
+      stroke="#ef4444"
+      stroke-width="6"
+      opacity="0.3"
+    />
+    <line
+      x1="320"
+      y1="530"
+      x2="80"
+      y2="630"
+      stroke="#ef4444"
+      stroke-width="6"
+      opacity="0.3"
+    />
+
+    <!-- 삭제 메시지 -->
+    <text
+      x="200"
+      y="580"
+      font-size="16"
+      font-weight="bold"
+      fill="#ef4444"
+      text-anchor="middle"
+    >
+      DELETE FROM cart
+    </text>
+    <text x="200" y="605" font-size="14" fill="#dc2626" text-anchor="middle">
+      WHERE user_id = 100
+    </text>
+    <text
+      x="200"
+      y="640"
+      font-size="14"
+      font-weight="bold"
+      fill="#ef4444"
+      text-anchor="middle"
+    >
+      4개 rows 삭제됨!
+    </text>
+  </g>
+
+  <!-- ========== 설명 박스 (하단) ========== -->
+  <g id="explanation">
+    <rect
+      x="50"
+      y="700"
+      width="900"
+      height="80"
+      fill="#e0f2fe"
+      stroke="#0284c7"
+      stroke-width="2"
+      rx="8"
+    />
+
+    <text x="70" y="725" font-size="14" font-weight="bold" fill="#0c4a6e">
+      ✅ 핵심 포인트:
+    </text>
+    <text x="90" y="745" font-size="12" fill="#075985">
+      • 장바구니 4개 → 구매(purchases) 1개 + 구매 상세(purchase_items) 4개 생성
+    </text>
+    <text x="90" y="763" font-size="12" fill="#075985">
+      • purchase_items는 구매 당시 정보를 스냅샷으로 보존 (item_name, item_price
+      복사)
+    </text>
+  </g>
+
+  <!-- ========== 데이터 복사 화살표 표시 ========== -->
+  <defs>
+    <marker
+      id="copyarrow"
+      markerWidth="8"
+      markerHeight="8"
+      refX="7"
+      refY="3"
+      orient="auto"
+    >
+      <polygon points="0 0, 8 3, 0 6" fill="#6366f1" />
+    </marker>
+  </defs>
+
+  <!-- 점선 화살표들 -->
+  <line
+    x1="350"
+    y1="180"
+    x2="600"
+    y2="400"
+    stroke="#6366f1"
+    stroke-width="2"
+    stroke-dasharray="5,5"
+    marker-end="url(#copyarrow)"
+    opacity="0.5"
+  />
+  <line
+    x1="350"
+    y1="250"
+    x2="600"
+    y2="460"
+    stroke="#6366f1"
+    stroke-width="2"
+    stroke-dasharray="5,5"
+    marker-end="url(#copyarrow)"
+    opacity="0.5"
+  />
+  <line
+    x1="350"
+    y1="310"
+    x2="600"
+    y2="520"
+    stroke="#6366f1"
+    stroke-width="2"
+    stroke-dasharray="5,5"
+    marker-end="url(#copyarrow)"
+    opacity="0.5"
+  />
+  <line
+    x1="350"
+    y1="370"
+    x2="600"
+    y2="580"
+    stroke="#6366f1"
+    stroke-width="2"
+    stroke-dasharray="5,5"
+    marker-end="url(#copyarrow)"
+    opacity="0.5"
+  />
+
+  <text x="475" y="370" font-size="11" fill="#6366f1" font-weight="bold">
+    데이터 복사
+  </text>
+</svg>

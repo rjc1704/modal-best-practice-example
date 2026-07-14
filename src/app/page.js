@@ -55,9 +55,29 @@ export default function Home() {
           </ul>
         </div>
 
-        <button className="open-modal-btn" onClick={handleOpenModal}>
-          모달 열기
-        </button>
+        <div className="info-box">
+          <h3>🔗 모달을 여는 두 가지 방법</h3>
+          <ul>
+            <li>
+              <strong>상태 기반</strong>: <code>openModal(JSX)</code> 함수를
+              호출합니다. 아래 파란 버튼이 이 방식입니다.
+            </li>
+            <li>
+              <strong>URL 기반</strong>: <code>?modal=welcome</code>처럼 URL을
+              이동합니다. 아래 링크는 버튼처럼 보이지만 사실{" "}
+              <code>{"<Link>"}</code>입니다. 주소창을 관찰해 보세요!
+            </li>
+          </ul>
+        </div>
+
+        <div className="button-row">
+          <button className="open-modal-btn" onClick={handleOpenModal}>
+            모달 열기 (상태 기반)
+          </button>
+          <Link href="?modal=welcome" className="open-modal-btn" scroll={false}>
+            모달 열기 (URL 기반)
+          </Link>
+        </div>
       </main>
     </div>
   );
